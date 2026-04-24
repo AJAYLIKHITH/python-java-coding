@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}RSA Demo{% endblock %}</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* New custom theme */
+        body {
+            background-color: #f8fafc; /* Lighter, cleaner background */
+            font-family: 'Inter', sans-serif;
+        }
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        
+        .container {
+            max-width: 1100px; /* Increased max-width for sidebar layout */
+        }
+        .card {
+            background-color: white;
+            border-radius: 0.75rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid #e2e8f0; /* Subtle border instead of shadow */
+        }
+        .nav-link {
+            transition: all 0.2s ease-in-out;
+            padding: 0.75rem 1.25rem; /* Increased padding for vertical items */
+            border-radius: 0.5rem;
+            font-weight: 600;
+            text-align: left;
+        }
+        .nav-link.active {
+            color: #ffffff;
+            background-color: #0d9488; /* Dark Teal for active link */
+        }
+        .nav-link:hover:not(.active) {
+            background-color: #f0fdfa; /* Very light teal on hover */
+            color: #134e4a;
+        }
+        .explanation-box {
+            background-color: #f0fdfa; /* Light teal background */
+            border-left: 4px solid #14b8a6; /* Teal border */
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin-top: 1.5rem;
+        }
+        .key-value {
+             word-break: break-all;
+        }
+        .btn-gradient {
+            background-image: linear-gradient(to right, #2dd4bf, #14b8a6);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px 0 rgba(45, 212, 191, 0.4);
+        }
+        .btn-gradient:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px 0 rgba(45, 212, 191, 0.5);
+        }
+    </style>
+</head>
+<body class="text-gray-900">
+    <div class="container mx-auto p-4 md:p-8">
+        <header class="text-center mb-10">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-800 tracking-tight">RSA Algorithm Explained</h1>
+            <p class="text-lg text-gray-500 mt-2">A step-by-step demonstration of RSA key generation, encryption, and decryption.</p>
+        </header>
+
+        <!-- Main layout with vertical navigation -->
+        <div class="flex flex-col md:flex-row gap-8">
+            
+            <!-- Vertical Navigation Sidebar -->
+            <aside class="w-full md:w-1/4">
+                <nav class="flex flex-col space-y-2 p-3 bg-gray-100 rounded-lg">
+                    <a href="{{ url_for('index') }}" class="nav-link text-gray-600 {% if request.endpoint == 'index' %}active{% endif %}">1. Key Generation</a>
+                    <a href="{{ url_for('encrypt_page') }}" class="nav-link text-gray-600 {% if request.endpoint == 'encrypt_page' %}active{% endif %}">2. Encrypt</a>
+                    <a href="{{ url_for('decrypt_page') }}" class="nav-link text-gray-600 {% if request.endpoint == 'decrypt_page' %}active{% endif %}">3. Decrypt</a>
+                </nav>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="w-full md:w-3/4">
+                 <!-- Flash messages display -->
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="p-4 mb-4 rounded-lg font-semibold {% if category == 'success' %}bg-teal-100 text-teal-800{% else %}bg-red-100 text-red-800{% endif %}" role="alert">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+                
+                {% block content %}{% endblock %}
+            </main>
+        </div>
+        
+        <footer class="text-center mt-12 text-gray-500 text-sm">
+            <p>Built for educational purposes. Do not use for securing sensitive data.</p>
+        </footer>
+    </div>
+</body>
+</html>
+

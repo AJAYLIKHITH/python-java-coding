@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Newspaper Page | vtucode</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Arial', sans-serif; color: #000; display: flex; flex-direction: column; padding: 20px; min-height: 100vh; }
+        header, footer { background: #7b38f7; color: #fff; padding: 20px; border-radius: 10px; text-align: center; }
+        header nav, footer p { display: flex; justify-content: center; gap: 20px; }
+        nav a, footer p { text-decoration: none; font-weight: bold; color: #fff; }
+        nav a:hover { text-decoration: underline; }
+        .content { display: flex; gap: 20px; flex: 1; padding: 20px 0; }
+        .main-content { flex: 1; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; padding: 25px; background: #fff; border-radius: 12px; }
+        article { background: #fff; padding: 15px; border-radius: 7px; transition: 0.3s; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); }
+        article:hover { background: #e7ddfb; }
+        aside { width: 350px; padding: 20px; border: 1px solid #ccc; border-radius: 8px; background: #fff; position: sticky; top: 20px; }
+        section { margin: 40px 0; padding: 20px; border-radius: 8px; background: #fff; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        thead { background: #007BFF; color: #fff; }
+        th, td { padding: 12px; }
+        tbody tr:nth-child(even) { background: #f9f9f9; }
+        tbody tr:hover { background: #eaeaea; }
+        figure { text-align: center; margin: 0; padding: 10px; background: #fafafa; border: 1px solid #ddd; border-radius: 8px; }
+        figcaption { font-size: 0.9em; color: #666; }
+        img { max-width: 100%; border-radius: 8px; }
+        @media (max-width: 768px) {
+            .content { flex-direction: column; }
+            aside { width: 100%; margin-left: 0; }
+            .main-content { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="#">Newspaper</a>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+            <a href="#">Services</a>
+            <a href="#">Updates</a>
+        </nav>
+    </header>
+    <div class="content">
+        <main class="main-content">
+            <article>
+                <h2>Article Title 1</h2>
+                <figure>
+                    <img src="https://via.placeholder.com/600x400" alt="Placeholder">
+                    <figcaption>Image Caption</figcaption>
+                </figure>
+                <p>Content for the first article. Lorem ipsum dolor sit amet.</p>
+            </article>
+        </main>
+        <aside>
+            <h3>Related News</h3>
+            <ul>
+                <li><a href="#">Related News 1</a></li>
+                <li><a href="#">Related News 2</a></li>
+            </ul>
+        </aside>
+    </div>
+    <section>
+        <h2>Recent Posts</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Post Title</th>
+                    <th>Date</th>
+                    <th>Author</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Post 1</td>
+                    <td>2024-08-30</td>
+                    <td>Author 1</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+    <footer>
+        <p>© 2024 Newspaper. All rights reserved.</p>
+    </footer>
+</body>
+</html>

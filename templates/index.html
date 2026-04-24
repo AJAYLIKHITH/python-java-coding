@@ -1,0 +1,81 @@
+{% extends "layout.html" %}
+
+{% block title %}1. RSA Key Generation{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2 class="text-2xl font-semibold mb-4 text-center">Step 1: Generate Your RSA Keys</h2>
+    <div class="text-center">
+        <form action="{{ url_for('index') }}" method="post">
+            <button type="submit" class="btn-gradient text-white font-bold py-3 px-8 rounded-full shadow-lg">
+                Generate New Key Pair
+            </button>
+        </form>
+    </div>
+
+    {% if keys %}
+    <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Public Key -->
+        <div class="bg-emerald-50 p-6 rounded-lg border border-emerald-200">
+            <h3 class="text-xl font-semibold mb-3 text-emerald-800">Your Public Key (Share this)</h3>
+            <p class="text-sm text-gray-600 mb-4">The public key is used to encrypt messages. It can be shared with anyone.</p>
+            <div class="space-y-2">
+                <p><strong>Public Exponent (e):</strong> <span class="font-mono text-emerald-700 key-value">{{ keys.e }}</span></p>
+                <p><strong>Modulus (n):</strong> <span class="font-mono text-emerald-700 key-value">{{ keys.n }}</span></p>
+            </div>
+        </div>
+        <!-- Private Key -->
+        <div class="bg-amber-50 p-6 rounded-lg border border-amber-200">
+            <h3 class="text-xl font-semibold mb-3 text-amber-800">Your Private Key (Keep this secret)</h3>
+            <p class="text-sm text-gray-600 mb-4">The private key is used to decrypt messages. It must never be shared.</p>
+            <div class="space-y-2">
+                <p><strong>Private Exponent (d):</strong> <span class="font-mono text-amber-700 key-value">{{ keys.d }}</span></p>
+                <p><strong>Modulus (n):</strong> <span class="font-mono text-amber-700 key-value">{{ keys.n }}</span></p>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<div class="card explanation-box">
+    <h3 class="text-xl font-semibold mb-3">How Key Generation Works</h3>
+    <ol class="list-decimal list-inside space-y-3 text-gray-700">
+        <li>
+            <strong>Select two distinct prime numbers (`p` and `q`):</strong> 
+            The security of RSA relies on the difficulty of factoring the product of two large prime numbers. For this demo, we use small primes.
+            {% if keys %}
+            <div class="pl-4 mt-1"><code class="bg-gray-200 p-1 rounded">p = {{ keys.p }}</code>, <code class="bg-gray-200 p-1 rounded">q = {{ keys.q }}</code></div>
+            {% endif %}
+        </li>
+        <li>
+            <strong>Calculate the modulus `n = p * q`:</strong> 
+            This value is part of both the public and private keys.
+            {% if keys %}
+            <div class="pl-4 mt-1"><code class="bg-gray-200 p-1 rounded">n = {{ keys.p }} * {{ keys.q }} = {{ keys.n }}</code></div>
+            {% endif %}
+        </li>
+        <li>
+            <strong>Calculate Euler's Totient, `phi(n) = (p - 1) * (q - 1)`:</strong>
+            This function is crucial for determining the mathematical relationship between the public and private exponents.
+             {% if keys %}
+            <div class="pl-4 mt-1"><code class="bg-gray-200 p-1 rounded">phi(n) = ({{ keys.p }} - 1) * ({{ keys.q }} - 1) = {{ keys.phi }}</code></div>
+            {% endif %}
+        </li>
+        <li>
+            <strong>Choose the public exponent `e`:</strong>
+            We need to find an integer `e` such that 1 &lt; `e` &lt; `phi(n)`, and `e` is co-prime to `phi(n)` (their greatest common divisor is 1).
+            {% if keys %}
+            <div class="pl-4 mt-1"><code class="bg-gray-200 p-1 rounded">Selected e = {{ keys.e }}</code></div>
+            {% endif %}
+        </li>
+        <li>
+            <strong>Compute the private exponent `d`:</strong>
+            `d` is the modular multiplicative inverse of `e` modulo `phi(n)`. It's the unique number that satisfies the equation `(e * d) mod phi(n) = 1`.
+            {% if keys %}
+            <div class="pl-4 mt-1"><code class="bg-gray-200 p-1 rounded">Calculated d = {{ keys.d }}</code></div>
+            {% endif %}
+        </li>
+    </ol>
+</div>
+{% endblock %}
+

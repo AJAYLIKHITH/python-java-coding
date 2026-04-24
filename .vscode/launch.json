@@ -1,0 +1,105 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "dll",
+            "request": "launch",
+            "mainClass": "java_practice.dll",
+            "projectName": "practice_85fb77da"
+        },
+        {
+            "type": "java",
+            "name": "enum_laptop",
+            "request": "launch",
+            "mainClass": "java_practice.enum_laptop",
+            "projectName": "practice_85fb77da"
+        },
+        {
+            "type": "java",
+            "name": "test",
+            "request": "launch",
+            "mainClass": "java_practice.test",
+            "projectName": "practice_85fb77da"
+        },
+        {
+            "type": "java",
+            "name": "nested_class",
+            "request": "launch",
+            "mainClass": "java_practice.nested_class",
+            "projectName": "practice_85fb77da"
+        },
+        {
+            "type": "java",
+            "name": "demp",
+            "request": "launch",
+            "mainClass": "java_practice.demp",
+            "projectName": "practice_85fb77da"
+        },
+        {
+            "type": "java",
+            "name": "main2",
+            "request": "launch",
+            "mainClass": "java_practice.main2",
+            "projectName": "practice_85fb77da"
+        },
+        {
+            "type": "java",
+            "name": "AnoRef",
+            "request": "launch",
+            "mainClass": "JAVA.AnoRef",
+            "projectName": "practice_85fb77da"
+        },
+        {
+            "type": "java",
+            "name": "inheritance",
+            "request": "launch",
+            "mainClass": "JAVA.inheritance",
+            "projectName": "practice_85fb77da"
+        },
+        {
+            "type": "java",
+            "name": "Demo",
+            "request": "launch",
+            "mainClass": "JAVA.Demo",
+            "projectName": "practice_85fb77da"
+        },
+        {
+            "type": "java",
+            "name": "static_method",
+            "request": "launch",
+            "mainClass": "JAVA.static_method",
+            "projectName": "practice_85fb77da"
+        },
+        {
+            "type": "java",
+            "name": "jagged_arrays",
+            "request": "launch",
+            "mainClass": "JAVA.jagged_arrays",
+            "projectName": "practice_85fb77da"
+        },
+        {
+            "type": "java",
+            "name": "array",
+            "request": "launch",
+            "mainClass": "JAVA.array",
+            "projectName": "practice_85fb77da"
+        },
+        {
+            "type": "java",
+            "name": "linkedlist",
+            "request": "launch",
+            "mainClass": "JAVA.linkedlist",
+            "projectName": "practice_85fb77da"
+        },
+        {
+            "type": "java",
+            "name": "Current File",
+            "request": "launch",
+            "mainClass": "${file}"
+        }
+    ]
+}

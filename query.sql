@@ -1,0 +1,1 @@
+select concat(name,customerid) as user_name,concat(substring(name,1,3),right(userid)) form customer orderby user_name;

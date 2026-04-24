@@ -1,0 +1,67 @@
+{% extends "layout.html" %}
+
+{% block title %}3. Decrypt Message{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2 class="text-2xl font-semibold mb-6 text-center">Step 3: Decrypt a Message</h2>
+    <form action="{{ url_for('decrypt_page') }}" method="post" class="space-y-6">
+        <div>
+            <label for="ciphertext" class="block text-lg font-medium text-gray-700 mb-2">Ciphertext to Decrypt:</label>
+            <textarea id="ciphertext" name="ciphertext" rows="4" required class="p-3 block w-full rounded-md border-gray-300 shadow-sm focus:border-teal-500 focus:ring-teal-500 font-mono" placeholder="Enter numbers separated by spaces..."></textarea>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+                <label for="d" class="block text-lg font-medium text-gray-700 mb-2">Private Exponent (d):</label>
+                <input type="number" id="d" name="d" required value="{{ keys.d if keys else '' }}" class="p-3 block w-full rounded-md border-gray-300 shadow-sm focus:border-teal-500 focus:ring-teal-500 font-mono">
+            </div>
+            <div>
+                <label for="n" class="block text-lg font-medium text-gray-700 mb-2">Modulus (n):</label>
+                <input type="number" id="n" name="n" required value="{{ keys.n if keys else '' }}" class="p-3 block w-full rounded-md border-gray-300 shadow-sm focus:border-teal-500 focus:ring-teal-500 font-mono">
+            </div>
+        </div>
+
+        <div class="text-center pt-2">
+            <button type="submit" class="bg-amber-600 hover:bg-amber-700 text-white font-bold py-3 px-8 rounded-full shadow-md transition-transform transform hover:scale-105">
+                Decrypt Message
+            </button>
+        </div>
+    </form>
+    
+    {% if result.decrypted %}
+    <div class="mt-8 bg-gray-50 p-6 rounded-lg border border-gray-200">
+        <h3 class="text-xl font-semibold mb-3">Decryption Result</h3>
+        <div>
+            <label class="block text-sm font-medium text-gray-700">Original Ciphertext:</label>
+            <p class="p-2 bg-white rounded border font-mono text-sm break-all">{{ result.ciphertext }}</p>
+        </div>
+        <div class="mt-4">
+            <label class="block text-sm font-medium text-gray-700">Decrypted Plaintext:</label>
+            <p class="p-2 bg-white rounded border">{{ result.decrypted }}</p>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<div class="card explanation-box">
+    <h3 class="text-xl font-semibold mb-3">How Decryption Works</h3>
+    <p class="mb-4">Decryption is the process of converting the unreadable ciphertext back into the original plaintext. This can only be done with the correct <strong>private key (`d`, `n`)</strong>.</p>
+    <ol class="list-decimal list-inside space-y-3 text-gray-700">
+        <li>
+            <strong>Process Each Cipher Number:</strong> We take each number `C` from the ciphertext.
+        </li>
+        <li>
+            <strong>Apply the Decryption Formula:</strong> The magic of RSA is that applying the private exponent `d` reverses the encryption. For each ciphertext number `C`, we calculate the original number `P` with the formula:
+            <div class="text-center my-3">
+                <code class="text-lg bg-gray-200 p-2 rounded">P = C<sup>d</sup> mod n</code>
+            </div>
+            This works because of the special mathematical relationship between `e`, `d`, and `phi(n)`.
+        </li>
+        <li>
+            <strong>Convert Numbers Back to Text:</strong> Once we have the original numbers, we convert them back to characters using their ASCII values to reveal the original message.
+        </li>
+    </ol>
+</div>
+{% endblock %}
+
